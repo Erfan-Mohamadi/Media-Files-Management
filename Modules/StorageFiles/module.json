@@ -1,0 +1,11 @@
+{
+    "name": "StorageFiles",
+    "alias": "storagefiles",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\StorageFiles\\Providers\\StorageFilesServiceProvider"
+    ],
+    "files": []
+}

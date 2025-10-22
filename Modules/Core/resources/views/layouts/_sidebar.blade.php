@@ -32,12 +32,13 @@
                 </ul>
             </li>
             @endrole
+
             @role('super_admin')
-                <li class="side-item side-item-category mt-4">تنظیمات</li>
-                <a href="{{ route('admin.settings.index') }}" class="slide-item">
-                    <i class="feather feather-settings sidemenu_icon"></i>
-                    تنظیمات
-                </a>
+            <li class="side-item side-item-category mt-4">تنظیمات</li>
+            <a href="{{ route('admin.settings.index') }}" class="slide-item">
+                <i class="feather feather-settings sidemenu_icon"></i>
+                تنظیمات
+            </a>
             @endrole
 
             @can('view logs')
@@ -47,6 +48,22 @@
                     لاگ‌ها
                 </a>
             @endcan
+
+            {{-- 🚀 NEW MEDIA LIBRARY SECTION --}}
+            <li class="side-item side-item-category mt-4">📁 مدیریت فایل‌ها</li>
+
+            {{-- File Manager --}}
+            <li class="slide">
+                <a class="side-menu__item" data-toggle="slide" href="#">
+                    <i class="feather feather-folder sidemenu_icon"></i>
+                    <span class="side-menu__label">فایل منیجر</span><i class="angle fa fa-angle-left"></i>
+                </a>
+                <ul class="slide-menu">
+                    <li><a href="{{ route('storagefiles.index') }}" class="slide-item">همه فایل‌ها</a></li>
+                    <li><a href="{{ route('storagefiles.media') }}" class="slide-item">کتابخانه رسانه</a></li>
+                    <li><a href="{{ route('storagefiles.media') }}?type=images" class="slide-item">تصاویر</a></li>
+                </ul>
+            </li>
         </ul>
     </div>
 </aside>

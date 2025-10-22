@@ -17,5 +17,7 @@
     "News": true,
     "Honor": true,
     "Setting": true,
-    "Comment": true
+    "Comment": true,
+    "Files": true,
+    "StorageFiles": true
 }

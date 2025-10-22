@@ -295,4 +295,13 @@ return [
     ],
 
     'activator' => 'file',
+//
+//    'modules' => [
+//        // ... other modules
+//        'Files' => [
+//            'path' => 'Modules/Files',
+//            'namespace' => 'Modules\\Files\\',
+//            'enabled' => true,
+//        ],
+//    ],
 ];
