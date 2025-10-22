@@ -1,0 +1,6 @@
+*, html, body, h1, h2, h3, h4, h5, h6,
+p, span, div, a, ul, ol, li, table, th, td,
+input, textarea, button, select, option, label,
+nav, header, footer, section, article, aside, main {
+    font-family: 'Vazirmatn', sans-serif;
+}

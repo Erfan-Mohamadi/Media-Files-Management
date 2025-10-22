@@ -1,0 +1,141 @@
+@extends('core::layouts.master')
+
+@section('title', 'ایجاد نقش جدید')
+
+@section('breadcrumb')
+    <li class="breadcrumb-item"><a href="{{ route('roles.index') }}">مدیریت نقش‌ها و مجوزها</a></li>
+    <li class="breadcrumb-item active">ایجاد نقش جدید</li>
+@endsection
+
+@section('content')
+    <!-- Page header -->
+    <div class="page-header d-lg-flex d-block">
+        <div class="page-leftheader">
+            <h4 class="page-title">ایجاد نقش جدید</h4>
+        </div>
+        <div class="page-rightheader mr-md-auto">
+            <div class="btn-list">
+                <a href="{{ route('roles.index') }}" class="btn btn-secondary">
+                    <i class="feather feather-arrow-right"></i> بازگشت
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- End Page header -->
+
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="feather feather-check-circle"></i> {{ session('success') }}
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="feather feather-alert-circle"></i>
+            <strong>خطا!</strong> لطفاً خطاهای زیر را بررسی کنید:
+            <ul class="mb-0 mt-2">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    @endif
+
+    <!-- Row -->
+    <div class="row">
+        <div class="col-md-12 col-lg-12">
+            <div class="card">
+                <div class="card-header border-bottom">
+                    <h3 class="card-title">اطلاعات نقش</h3>
+                </div>
+                <div class="card-body">
+                    <form action="{{ route('roles.store') }}" method="POST">
+                        @csrf
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">نام (به انگلیسی) <span class="text-danger">*</span></label>
+                                <input type="text"
+                                       name="name"
+                                       id="name"
+                                       class="form-control @error('name') is-invalid @enderror"
+                                       value="{{ old('name') }}"
+                                       required
+                                       autocomplete="off">
+                                @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="label" class="form-label">نام قابل مشاهده (به فارسی) <span class="text-danger">*</span></label>
+                                <input type="text"
+                                       name="label"
+                                       id="label"
+                                       class="form-control @error('label') is-invalid @enderror"
+                                       value="{{ old('label') }}"
+                                       required
+                                       autocomplete="off">
+                                @error('label')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-4">
+                            <label class="form-label">
+                                <i class="feather feather-shield"></i> دسترسی‌ها
+                            </label>
+                            @foreach($permissions->chunk(4) as $chunk)
+                                <div class="row mb-2">
+                                    @foreach($chunk as $permission)
+                                        <div class="col-md-3">
+                                            <label class="selectgroup-item">
+                                                <input type="checkbox"
+                                                       name="permissions[]"
+                                                       value="{{ $permission->name }}"
+                                                       class="selectgroup-input"
+                                                    {{ in_array($permission->name, old('permissions', [])) ? 'checked' : '' }}>
+                                                <span class="selectgroup-button" style="border-radius: 20px;">
+                                                    {{ $permission->label ?? $permission->name }}
+                                                </span>
+                                            </label>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endforeach
+                        </div>
+
+                        <div class="card-footer text-left mt-4">
+                            <a href="{{ route('roles.index') }}" class="btn btn-secondary">
+                                <i class="feather feather-x"></i> انصراف
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="feather feather-save"></i> ایجاد نقش
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Row -->
+@endsection
+
+@push('styles')
+    <style>
+        .form-check-input:checked {
+            background-color: #467fcf;
+            border-color: #467fcf;
+        }
+        .form-check-label {
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+@endpush

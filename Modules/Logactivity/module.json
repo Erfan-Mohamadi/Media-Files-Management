@@ -1,0 +1,11 @@
+{
+    "name": "Logactivity",
+    "alias": "logactivity",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Logactivity\\Providers\\LogactivityServiceProvider"
+    ],
+    "files": []
+}

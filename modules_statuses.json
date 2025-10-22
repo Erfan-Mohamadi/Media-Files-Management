@@ -1,0 +1,21 @@
+{
+    "Admin": true,
+    "Auth": true,
+    "Core": true,
+    "Dashboard": true,
+    "Permission": true,
+    "Logactivity": true,
+    "Blog": true,
+    "Activity": true,
+    "MediaGallery": true,
+    "Jobs": true,
+    "Job": true,
+    "Events": true,
+    "Event": true,
+    "Workshop": true,
+    "Location": true,
+    "News": true,
+    "Honor": true,
+    "Setting": true,
+    "Comment": true
+}
